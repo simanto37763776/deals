@@ -40,7 +40,7 @@ const inc=(s,l)=>['Captions, music, sound and graphics','Delivered under your br
 const vids=d=>[d.s&&[pl(d.s,'short video'),'up to 60 sec',d.s,d.sp],d.l&&[pl(d.l,'long video'),'under 15 min',d.l,d.lp]].filter(Boolean),brands=b=>b===1?'1 client brand':`${b} client brands`,cents=v=>Math.round(v*100)/100;
 const sum=d=>cents(d.s*d.sp+d.l*d.lp),items=d=>[...vids(d).map(([n,u,q,p])=>`${n} (${u})${p?`: ${q} x ${usd(p)} = ${usd(cents(q*p))}`:': free'}`),brands(d.b)];
 const per={month:'/month',first:'first month',one:'one time'};
-const half=p=>{const a=Math.ceil(p*50)/100;return[a,Math.round((p-a)*100)/100]};
+const half=p=>{const a=Math.ceil(Math.round(p*100)/2)/100;return[a,Math.round((p-a)*100)/100]};
 const ck='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8.5"/></svg>';
 const list=(a,c)=>`<ul class="ls ${c}">${a.map(x=>`<li>${ck}<span>${esc(x)}</span></li>`).join('')}</ul>`;
 const agree=()=>'I agree to this package, price and payment terms.';
