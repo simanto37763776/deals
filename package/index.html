@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Silent Edit System</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer"><link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><meta property="og:site_name" content="Safique Ahamed"><meta property="og:title" content="The Silent Edit System"><meta property="og:description" content="White-label video editing for marketing agencies."><meta property="og:image" content="https://deals.safiqueahamed.com/assets/og-image.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600&display=swap">
+<style>
+:root{--bg:#0a0c1b;--card:#12152a;--ink:#f4f3ff;--soft:#a3a6c2;--line:#262a47;--v:#7d5cff;--hi:#b5a3ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.5 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:absolute;inset:0 0 auto;height:1100px;z-index:-1;background:radial-gradient(620px 420px at 50% 420px,#3a2a9a66,transparent),radial-gradient(#ffffff14 1px,transparent 1.5px) 0 0/22px 22px;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+main{max-width:1180px;margin:auto;padding:clamp(48px,7vw,88px) 20px clamp(48px,7vw,96px)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header{text-align:center;margin-bottom:36px}
+h1{font-size:clamp(38px,6.4vw,68px);line-height:1.02;letter-spacing:-.045em;font-weight:700;text-wrap:balance}
+header p{color:#d3d2ea;font-size:clamp(20px,2.5vw,27px);line-height:1.4;letter-spacing:-.015em;max-width:30em;margin:20px auto 0;text-wrap:balance}
+header em{font:italic 600 1.1em/1.2 "Playfair Display",Georgia,serif;letter-spacing:0;color:#b9a6ff;white-space:nowrap}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.p{--x:50%;--y:0%;position:relative;display:flex;flex-direction:column;padding:28px 24px 26px;border-radius:20px;background:var(--card);border:1.5px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.p::before{content:"";position:absolute;inset:0;border-radius:18px;background:radial-gradient(340px circle at var(--x) var(--y),#7d5cff3d,transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.p>*{position:relative}
+.p.on{border-color:var(--v);transform:translateY(-10px);box-shadow:0 0 0 1px var(--v),0 0 46px #7d5cff66,0 24px 60px #0008}
+.p.on::before{opacity:1}
+.tag{position:absolute!important;top:-14px;left:50%;transform:translateX(-50%);background:var(--v);color:#fff;font-size:13px;font-weight:600;padding:4px 14px;border-radius:99px;white-space:nowrap}
+.hd{display:flex;justify-content:space-between;align-items:center}
+h3{font-size:24px;letter-spacing:-.025em;font-weight:600}
+.hd svg{width:26px;height:26px;color:var(--soft);transition:color .25s}.on .hd svg{color:var(--hi)}
+.who{color:var(--soft);font-size:15px;margin:6px 0 18px;min-height:3em}
+.ft{border-top:1px solid var(--line);padding:14px 0 16px}
+.ft li{display:flex;gap:10px;padding:4px 0}.ft svg,.inc svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--hi)}
+details{border-top:1px solid var(--line);padding-top:6px}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{display:flex;align-items:center;gap:8px;color:var(--soft);font-weight:400;font-size:14px}summary i{font-style:normal}summary svg{width:18px;height:18px;transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}summary:hover span{color:var(--hi)}
+.ad{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;min-height:50px;border-radius:10px}
+.ad input{appearance:none;-webkit-appearance:none;margin:0;width:20px;height:20px;border-radius:6px;border:1.5px solid #4a4f78;cursor:pointer;background:#0d1022 center/14px no-repeat;transition:.15s}
+.ad input:checked{border-color:var(--v);background-color:var(--v);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M2.5 7.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ad label{cursor:pointer;line-height:1.25;font-size:15px;padding:5px 0}.ad small{display:block;color:var(--soft);font-size:13px}
+.st{display:flex;align-items:center;background:#0d1022;border:1px solid #363b60;border-radius:10px;visibility:hidden}
+.ad input:checked~.st{visibility:visible}
+.st button{width:32px;height:36px;font-size:18px;line-height:1}.st button:hover{color:var(--hi)}
+.st b{min-width:18px;text-align:center;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.bt{margin-top:auto;padding-top:20px}
+.cta{display:flex;justify-content:center;align-items:center;min-height:48px;border-radius:12px;font-weight:600;text-decoration:none;color:var(--ink);background:#20243f;border:1px solid #363b60}
+.bt .cta{width:100%}
+.on .cta,.cta.hot{background:linear-gradient(100deg,#6a45ff,#b9a6ff 50%,#6a45ff);border-color:transparent;color:#120a33;box-shadow:0 0 26px #7d5cff80}
+.pr{text-align:center;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.pr strong{font-size:44px;font-weight:700;letter-spacing:-.045em;line-height:1.1;font-variant-numeric:tabular-nums}
+.pr span{color:var(--soft)}.pr p{color:var(--soft);font-size:14px;min-height:1.5em}
+.was{min-height:32px;display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:4px}.was s{color:var(--soft);font-size:21px;font-variant-numeric:tabular-nums}.was b{background:#7d5cff33;color:#cbbdff;font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px}
+.cp{display:block;margin:4px auto 0;min-height:44px;padding:0 12px;color:var(--hi);font-size:14px}.cp:hover{text-decoration:underline}
+
+.test{position:relative;max-width:940px;margin:0 auto 58px;border-radius:99px;padding:12px 14px 12px 32px;display:flex;align-items:center;gap:24px;border:1.5px solid transparent;background:linear-gradient(#141730,#141730) padding-box,linear-gradient(100deg,#7d5cff,#b9a6ff88 45%,#7d5cff33) border-box;transition:box-shadow .25s}
+.test:hover{box-shadow:0 0 38px #7d5cff59}
+.test strong{flex:none;font:italic 600 42px/1 "Playfair Display",Georgia,serif;color:#b9a6ff;padding-right:24px;border-right:1px solid #363b60;font-variant-numeric:lining-nums}
+.test div{flex:1}.test h3{font-size:19px;line-height:1.25}.test p{color:var(--soft);font-size:15px;text-wrap:balance}
+.test .cta{flex:none;padding:0 24px;border-radius:99px;color:#fff;background:none;border-color:#7d5cff}.test .cta:hover{background:var(--v)}
+.ih{border-top:1px solid var(--line);padding-top:14px;font-weight:600}
+.inc{padding:4px 0 16px}
+.inc li{display:flex;gap:10px;padding:4px 0;color:#c6c8de;font-size:15px;line-height:1.4}.inc svg{margin-top:1px}
+
+.sg{text-align:left;margin-top:20px;padding-top:18px;border-top:1px solid #2f3560}.sg .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sg label{font-size:14px;color:var(--soft)}.sg input:is([type=text],[type=email],[type=date]){display:block;width:100%;min-height:48px;margin-top:5px;padding:10px 13px;border-radius:12px;border:1px solid #434972;background:#0a0d1e;color:var(--ink);font:16px Geist,system-ui,sans-serif}.sg input:is([type=text],[type=email],[type=date]):focus{border-color:var(--v)}
+.dts{margin-bottom:12px}.dts p{font-size:14px;color:var(--soft)}.dts b{display:flex;align-items:center;min-height:48px;margin-top:5px;font-size:16px;font-weight:600;color:var(--ink)}
+.sg .eml{display:block;margin-top:12px}.sg .ok{display:flex;gap:11px;align-items:flex-start;margin:14px 0 18px;padding:4px 0;font-size:15px;line-height:1.4;color:var(--ink);cursor:pointer}.sg .ok input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--v)}
+@media(max-width:480px){.sg .g2:not(.dts){grid-template-columns:1fr}.sg .dts{grid-template-columns:1.5fr 1fr}}
+dialog{width:min(500px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:28px;border:1.5px solid var(--v);border-radius:22px;background:#12152a;color:var(--ink);box-shadow:0 0 70px #7d5cff59,0 30px 80px #000a}
+dialog::backdrop{background:#05060fcc;backdrop-filter:blur(5px)}
+dialog[open]{animation:up .25s ease-out}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px}.dh h2{font-size:27px;line-height:1.2;letter-spacing:-.03em}
+.x{flex:none;width:44px;height:44px;margin-right:-10px;font-size:26px;line-height:1;color:var(--soft)}.x:hover{color:var(--ink)}
+.what{color:var(--soft);margin:4px 0 16px}
+.ln{border-top:1px solid var(--line);padding:10px 0}.ln li{display:flex;justify-content:space-between;gap:16px;padding:4px 0}.ln b{font-weight:500;font-variant-numeric:tabular-nums}
+.tot{border-top:1px solid var(--line);padding:14px 0 4px;display:flex;justify-content:space-between;align-items:baseline;font-weight:600}.tot b{font-size:32px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.due{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:10px 0 16px;padding:14px 16px;border-radius:14px;background:#7d5cff26}.due small{display:block;color:#c6c0ee;font-size:14px}.due b,.tot b,.ln b{flex:none}.due b{font-size:24px;letter-spacing:-.03em;color:#cbbdff;font-variant-numeric:tabular-nums}
+.nx{color:var(--soft);font-size:15px}dialog .cta{width:100%}dialog .cp{margin-top:6px}
+.msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 18px;padding:14px 16px;border-radius:14px;background:#0d1022;border:1px solid var(--line);font-size:15px}
+@media(max-width:940px){.pk{grid-template-columns:minmax(0,1fr);gap:26px;max-width:480px;margin:auto}.who{min-height:0}.p.on{transform:none}}
+@media(max-width:760px){.test{flex-wrap:wrap;gap:14px 18px;border-radius:24px;padding:20px;max-width:480px;margin-bottom:44px}.test strong{padding-right:18px}.test .cta{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body><main>
+<header><h1>The Silent Edit System</h1><p>White-label video editing for marketing agencies that want <em>more clients</em>, <em>bigger retainers</em> and <em>the same team</em>.</p></header>
+
+<section class="test"><strong>$75</strong><div><h3>Start with a paid test</h3><p>1 short video and 1 long video for one client brand, before you choose a package.</p></div><button type="button" class="cta" data-order="test">Book a test</button></section>
+
+<section class="pk" id="pk" aria-label="Monthly packages"></section>
+
+
+</main>
+<dialog id="od" aria-labelledby="odh"></dialog>
+<script>{
+const MAIL='collabsafiqueahamed@gmail.com',MAX=20,API='https://script.google.com/macros/s/AKfycbzb9wUfL8b2aAGamCTDxTTjR-_wrjVqyTYpwzbcu6sfiiUWTDGCvsH4eqyXkIXIudds/exec',PT='7d4741541b9786fd0a8d0f6df22f5f2a';
+const P=[
+{id:'starter',n:'Starter',b:300,w:'You bring the idea. I bring it to life.',f:['10 short videos','1 client brand and style sheet'],i:'<path d="M5 3l8 4.5L5 12z" transform="translate(4 4)"/><rect x="3" y="3" width="20" height="20" rx="6"/>'},
+{id:'growth',n:'Growth',b:569,l:660,d:13,w:'You win the clients. I make you look brilliant.',f:['16 videos: 12 short + 4 long','Your mix: swap 2 long videos for 5 shorts, or back','3 client brands and style sheets'],tag:1,i:'<path d="M4 19l6-7 4 4 8-10M16 6h6v6"/>'},
+{id:'scale',n:'Scale',b:899,l:1080,d:16,w:'You lead five brands. I make every one shine.',f:['24 videos: 16 short + 8 long','Your mix: swap 2 long videos for 5 shorts, or back','5 client brands and style sheets','Priority in the editing queue'],i:'<path d="M13 3l10 5-10 5L3 8zM3 13l10 5 10-5M3 18l10 5 10-5"/>'}];
+const A=[
+{id:'short',n:'Extra short video',c:30,u:'$30'},
+{id:'long',n:'Extra long video',c:75,u:'$75'},
+{id:'hooks',n:'3 alternative hooks for one video',c:20,u:'$20'},
+{id:'size',n:'Extra size',c:5,u:'$5 per video'},
+{id:'rev',n:'Extra revision round',c:10,u:'$10'},
+{id:'intro',n:'Custom animated intro or outro',c:60,u:'$60'},
+{id:'rush',n:'24-hour rush on a short video',c:15,u:'+50% ($15)'}];
+const inc=l=>['Captions, music, sound and graphics','Delivered under your brand, my name never appears',l?'2 rounds of revisions per video':'1 round of revisions per video',l?'Shorts up to 60 sec, long videos under 15 min':'Shorts up to 60 sec','Usually 48 to 72 hours per video, timeline agreed with you','Billed 50% in advance, 50% at the end of the month'];
+const ck='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9.5l3.5 3.5 7.5-8.5"/></svg>';
+const $=i=>document.getElementById(i),pk=$('pk'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const usd=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+let q={starter:{},growth:{},scale:{}},sel='growth';const shown={},raf={};
+pk.innerHTML=P.map(p=>`<article class="p" data-p="${p.id}">${p.tag?'<span class="tag">Recommended</span>':''}
+<div class="hd"><h3>${p.n}</h3><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.i}</svg></div>
+<p class="who">${p.w}</p><ul class="ft">${p.f.map(x=>`<li>${ck}<span>${x}</span></li>`).join('')}</ul>
+<p class="ih">Included</p><ul class="inc">${inc(p.id!=='starter').map(x=>`<li>${ck}<span>${x}</span></li>`).join('')}</ul>
+<details><summary>Add-ons<span><i id="${p.id}-n"></i><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7l4.5 4.5L13.5 7"/></svg></span></summary>${A.map(a=>`<div class="ad"><input type="checkbox" id="${p.id}-${a.id}" data-a="${a.id}"><label for="${p.id}-${a.id}">${a.n}<small>${a.u}</small></label><div class="st"><button type="button" data-a="${a.id}" data-d="-1" aria-label="Fewer: ${a.n}">−</button><b id="${p.id}-${a.id}-q">1</b><button type="button" data-a="${a.id}" data-d="1" aria-label="More: ${a.n}">+</button></div></div>`).join('')}</details>
+<div class="bt"><button type="button" class="cta" data-order="${p.id}">Choose ${p.n}</button></div>
+<div class="pr" aria-live="polite"><div class="was">${p.d?`<s id="${p.id}-o"></s><b id="${p.id}-d"></b>`:''}</div><strong id="${p.id}-t"></strong> <span id="${p.id}-m"></span><p id="${p.id}-s"></p></div></article>`).join('');
+const cards=[...pk.children],mark=id=>cards.forEach(c=>c.classList.toggle('on',c.dataset.p===id));
+const extra=id=>A.reduce((s,a)=>s+a.c*(q[id][a.id]||0),0);
+const roll=(id,to)=>{cancelAnimationFrame(raf[id]);const el=$(id+'-t'),from=shown[id]??to,t0=performance.now();shown[id]=to;
+ if(calm.matches||from===to){el.textContent=usd(to);return}
+ const f=t=>{const k=Math.min(1,(t-t0)/350),e=1-(1-k)**3;el.textContent=k<1?usd(Math.round(from+(to-from)*e)):usd(to);if(k<1)raf[id]=requestAnimationFrame(f)};raf[id]=requestAnimationFrame(f)};
+const draw=()=>{for(const p of P){const x=extra(p.id),n=A.filter(a=>q[p.id][a.id]).length;roll(p.id,p.b+x);
+ if(p.d){$(p.id+'-o').textContent=usd(p.l+x);$(p.id+'-d').textContent=x?'Save '+usd(p.l-p.b):p.d+'% off'}$(p.id+'-m').textContent=x?'this month':'/month';$(p.id+'-s').textContent=x?`${usd(p.b)} package + ${usd(x)} add-ons`:p.d?`You save ${usd(p.l-p.b)} every month`:'Package only, no add-ons';$(p.id+'-n').textContent=n?n+' added':'Optional';
+ for(const a of A){const v=q[p.id][a.id]||0;$(`${p.id}-${a.id}`).checked=!!v;$(`${p.id}-${a.id}-q`).textContent=v||1}}};
+const level=()=>{for(const k of ['.ft','.inc']){const u=[...pk.querySelectorAll(k)];u.forEach(e=>e.style.minHeight='');if(innerWidth>940){const h=Math.max(...u.map(e=>e.offsetHeight));u.forEach(e=>e.style.minHeight=h+'px')}}};
+addEventListener('resize',level);document.fonts?.ready.then(level);
+const pick=id=>{sel=id;mark(id)};
+for(const c of cards){const id=c.dataset.p;
+ c.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')mark(id)});
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+ c.addEventListener('focusin',()=>mark(id));c.addEventListener('click',()=>pick(id));
+ c.addEventListener('change',e=>{const a=e.target.dataset.a;if(!a)return;if(e.target.checked)q[id][a]=1;else delete q[id][a];draw()});
+ c.addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const v=Math.min(MAX,(q[id][b.dataset.a]||0)+ +b.dataset.d);if(v>0)q[id][b.dataset.a]=v;else delete q[id][b.dataset.a];draw()});}
+pk.addEventListener('pointerleave',()=>mark(sel));
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const agree=h=>h?'I agree to this package, price and payment terms.':'I agree to this package and price.';
+const iso=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`,noon=x=>new Date(x+'T12:00:00');
+const dt=x=>noon(x).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const endOf=(x,one)=>{const t=noon(x);if(isNaN(t))return'';if(one){for(let n=3;n;){t.setDate(t.getDate()+1);if(t.getDay()%6)n--}return iso(t)}
+ const last=new Date(t.getFullYear(),t.getMonth()+2,0,12);return iso(t.getDate()>last.getDate()?last:new Date(t.getFullYear(),t.getMonth()+1,t.getDate()-1,12))};
+const endL=one=>one?'Expected by':'End date';
+const newNo=k=>`SE-${k}-${iso(new Date()).slice(2).replace(/-/g,'')}-${[...crypto.getRandomValues(new Uint8Array(5))].map(v=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[v&31]).join('')}`;
+const sign2=(h,btn,n,a,top='')=>`<form class="sg" id="sg">${top}<div class="g2"><label>Full name<input type="text" id="fn" required maxlength="80" autocomplete="name" value="${esc(n)}"></label><label>Agency name<input type="text" id="ag" required maxlength="80" autocomplete="organization" value="${esc(a)}"></label></div><label class="eml">Email<input type="email" id="em" required maxlength="200" autocomplete="email"></label><label class="ok"><input type="checkbox" id="yes" required><span>${agree(h)}</span></label><button type="submit" class="cta hot">${btn}</button></form>`;
+const signed=()=>{for(const i of['fn','ag','em']){const e=document.getElementById(i);e.value=e.value.trim();if(!e.value){e.reportValidity();return}}
+ const t=new Date();return{n:document.getElementById('fn').value,a:document.getElementById('ag').value,e:document.getElementById('em').value,at:t.toLocaleString('en-US',{year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}};
+const day=x=>noon(x).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const od=$('od');let order,who={n:'',a:'',st:''};
+const build=id=>{if(id==='test')return{id,n:'Paid test',what:'1 short video and 1 long video for one client brand',rows:[['Paid test','$75']],total:75,one:1};
+ const p=P.find(y=>y.id===id);return{id,n:p.n,what:p.f.map((x,i)=>i?x[0].toLowerCase()+x.slice(1):x).join(', '),rows:[[p.n+' package',usd(p.l||p.b)],...(p.d?[['Discount','-'+usd(p.l-p.b)]]:[]),...A.filter(a=>q[id][a.id]).map(a=>[`${a.n}${q[id][a.id]>1?' x '+q[id][a.id]:''}`,usd(a.c*q[id][a.id])])],total:p.b+extra(id)}};
+const text=o=>[`Hi Safique,`,``,`I confirm this order:`,``,`Order no: ${who.no}`,`Approved by: ${who.n}, ${who.a}`,`Email: ${who.e}`,`Date: ${who.at}`,``,`Package: ${o.n}`,o.what,``,...o.rows.map(r=>`${r[0]}: ${r[1]}`),``,o.one?`Total: ${usd(o.total)}, one time`:`Total this month: ${usd(o.total)}\n50% in advance: ${usd(o.total/2)}\n50% at the end of the month: ${usd(o.total/2)}`,``,`Start date: ${day(who.st)}`,`${endL(o.one)}: ${day(who.en)}`,``,agree(!o.one)].join('\n');
+const head=t=>`<div class="dh"><h2 id="odh">${t}</h2><button type="button" class="x" data-do="close" aria-label="Close">×</button></div>`;
+const review=()=>{const o=order;od.innerHTML=head(o.one?'Paid test':'Your plan: '+o.n)+`<p class="what">${o.what}</p><ul class="ln">${o.rows.map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}</ul>
+<div class="tot"><span>${o.one?'Total, one time':'Total this month'}</span><b>${usd(o.total)}</b></div>${o.one?'':`<div class="due"><span>To start<small>50% in advance, 50% at the end of the month</small></span><b>${usd(o.total/2)}</b></div>`}
+<p class="nx">Next: send your footage and brand files. Usually 48 to 72 hours per video, timeline agreed with you.</p>${sign2(!o.one,'Confirm '+(o.one?'paid test':o.n),who.n,who.a,`<div class="g2 dts"><label>Start date<input type="date" id="st" required min="${iso(new Date())}" value="${iso(new Date())}"></label><p>${endL(o.one)}<b id="en">${dt(endOf(iso(new Date()),o.one))}</b></p></div>`)}`};
+const sent=()=>{od.innerHTML=head('One last step')+`<p class="what">Your order is written in an email to Safique. Press Send in your email app to confirm it.</p><p class="msg">${esc(text(order))}</p><button type="button" class="cta hot" data-do="mail">Open the email again</button><button type="button" class="cp" data-do="copy">No email app? Copy the order</button>`};
+const done=()=>{od.innerHTML=head('Order confirmed')+`<p class="what">Thank you, ${esc(who.n)}. Safique has received your order. Your order number is <b>${who.no}</b>.</p><p class="msg">${esc(text(order))}</p><button type="button" class="cta hot" data-do="close">Done</button><button type="button" class="cp" data-do="copy">Copy the order</button><button type="button" class="cp" data-do="mail">Send a copy by email</button>`};
+const save=async()=>{const c=new AbortController(),w=setTimeout(()=>c.abort(),25000);try{const r=await fetch(API,{method:'POST',signal:c.signal,body:JSON.stringify({do:'order',pt:PT,o:{...who,k:order.id,q:order.id==='test'?{}:q[order.id],total:order.total,t:order.n,text:text(order)}})});return(await r.json()).ok}catch{return false}finally{clearTimeout(w)}};
+const mail=()=>{location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Order confirmed: '+order.n+' ('+who.no+')')}&body=${encodeURIComponent(text(order).replace(/\n/g,'\r\n'))}`};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-order]');if(b){order=build(b.dataset.order);review();od.showModal();return}
+ if(e.target===od){od.close();return}const d=e.target.closest('[data-do]');if(!d)return;const k=d.dataset.do;
+ if(k==='close')od.close();if(k==='mail')mail();
+ if(k==='copy'){try{await navigator.clipboard.writeText(text(order));d.textContent='Copied. Paste it in the call chat.'}catch{d.textContent='Copy is blocked in this browser'}}});
+od.addEventListener('input',e=>{if(e.target.id==='st'){const v=endOf(e.target.value,order.one);$('en').textContent=v?dt(v):'-'}});
+od.addEventListener('submit',async e=>{e.preventDefault();const g=signed();if(!g)return;const st=$('st').value;who={...g,st,en:endOf(st,order.one),no:newNo('P')};const o=order,b=od.querySelector('#sg button');if(b.disabled)return;if(API){b.disabled=true;b.textContent='Confirming...';const k=await save();if(order!==o)return;if(k){done();od.scrollTop=0;return}}sent();od.scrollTop=0;mail()});
+const start=s=>{if(s?.q){q=s.q;sel=s.sel;}mark(sel);draw();level()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q,sel}));hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+</body></html>
